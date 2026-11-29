@@ -31,4 +31,17 @@ const links = [
     <Stats v-if="page === 'stats'" />
     <List v-else />
   </main>
+  <footer class="flex justify-center text-center">
+    <a href="https://www.simpleanalytics.com?utm_source=kostaskoukouvis.github.io&utm_content=badge" referrerpolicy="origin" target="_blank">
+      <img
+      src="https://simpleanalyticsbadges.com/kostaskoukouvis.github.io?background=111111&text=677779&logo=ff4f64&radius=10"
+      width="168"
+      height="40"
+      alt="Simple Analytics"
+      loading="lazy"
+      referrerpolicy="no-referrer"
+      crossorigin="anonymous"
+      />
+    </a>
+  </footer>
 </template>
