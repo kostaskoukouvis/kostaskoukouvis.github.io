@@ -10,6 +10,10 @@ window.addEventListener('hashchange', onHashChange)
 onBeforeUnmount(() => window.removeEventListener('hashchange', onHashChange))
 
 const page = computed(() => (hash.value === '#/stats' ? 'stats' : 'list'))
+const year = computed(() => {
+  const match = hash.value.match(/^#\/(\d{4})$/)
+  return match ? Number(match[1]) : new Date().getFullYear()
+})
 const links = [
   { page: 'list', href: '#/', label: 'Lists' },
   { page: 'stats', href: '#/stats', label: 'Stats' },
@@ -29,7 +33,7 @@ const links = [
       </a>
     </nav>
     <Stats v-if="page === 'stats'" />
-    <List v-else />
+    <List v-else :year="year" />
   </main>
   <footer class="flex justify-center text-center">
     <a href="https://www.simpleanalytics.com?utm_source=kostaskoukouvis.github.io&utm_content=badge" referrerpolicy="origin" target="_blank">

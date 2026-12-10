@@ -7,6 +7,7 @@ Learn more about the recommended Project Setup and IDE Support in the [Vue Docs 
 ## Album data
 
 Lists live in `src/data` and are registered in `src/data/index.ts`.
+The list page defaults to the current year at `#/`; individual years can be linked directly, for example `#/2025`.
 
 - **Past years** are plain files: `YYYY.ts`.
 - **The latest year** is edited in a plain, gitignored draft `YYYY.local.ts`. The `scramble-data` Vite plugin (`plugins/scramble-data.ts`) writes the obfuscated, committed `YYYY.scrambled.ts` from it on `npm run dev` (and on every save) and on `npm run build`. Never edit the `.scrambled.ts` file by hand. On a fresh clone (e.g. another machine), `npm run dev` recreates any missing draft from its scrambled file.
